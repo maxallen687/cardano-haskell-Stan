@@ -1,4 +1,7 @@
 {-# LANGUAGE CPP #-}
+{-# LANGUAGE FlexibleContexts #-}
+{-# LANGUAGE UndecidableInstances #-}
+{-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Stan.Ghc.Compat902
 #if __GLASGOW_HASKELL__ == 902 || __GLASGOW_HASKELL__ == 904
@@ -58,7 +61,7 @@ import GHC.Types.Name (Name, isExternalName, nameModule, nameOccName, nameStable
 import GHC.Types.Name.Occurrence (isSymOcc, occNameString)
 import GHC.Types.SrcLoc (RealSrcSpan, srcSpanEndCol, srcSpanEndLine, srcSpanFile, srcSpanStartCol,
                          srcSpanStartLine, mkRealSrcSpan, mkRealSrcLoc)
-import GHC.Types.Var (ArgFlag (..))
+import GHC.Types.Var (ArgFlag (..), Specificity (..))
 
 import qualified Data.Text as T
 
@@ -69,6 +72,9 @@ showTUnitId :: UnitId -> Text
 showTUnitId = T.pack . unitIdString
 
 type FieldLbl = FieldLabel
+
+deriving stock instance Show Specificity => Show ArgFlag
+
 #else
   () where
 #endif

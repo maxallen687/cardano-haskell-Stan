@@ -54,7 +54,7 @@ jobs:
           - os: windows-latest
             ghc: 8.8.4
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v5
 
     - uses: haskell-actions/setup@v2
       id: setup-haskell-cabal
@@ -111,7 +111,7 @@ jobs:
 
     steps:
     - name: Clone project
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
     - name: Cache the Stack root
       uses: actions/cache@v4
@@ -136,7 +136,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v5
 
     - name: Run HLint
       env:
